@@ -120,7 +120,7 @@ void app_main()
     }
 
     MDns mdns;
-    // mdns.start(&settings);   // vorübergehend aus: Absturz in der ESP-IDF mDNS-Komponente
+    mdns.start(&settings);
 
     NtpServer ntpServer(&clk);
     ntpServer.start();
