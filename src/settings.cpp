@@ -115,8 +115,7 @@ void Settings::load()
   }
 
   GET_INT(handle, "ledBrightness", _ledBrightness, 100);
-  GET_BOOL(handle, "pwrLedOn", _powerLedEnabled, true);
-  GET_BOOL(handle, "statLedOn", _statusLedEnabled, true);
+  GET_BOOL(handle, "pwrLedQuiet", _powerLedOffInOperation, false);
 
   GET_BOOL(handle, "mqttEnabled", _mqttEnabled, false);
   GET_STR(handle, "mqttServer", _mqttServer, "");
@@ -155,8 +154,7 @@ void Settings::save()
   SET_STR(handle, "ntpServer", _ntpServer);
 
   SET_INT(handle, "ledBrightness", _ledBrightness);
-  SET_BOOL(handle, "pwrLedOn", _powerLedEnabled);
-  SET_BOOL(handle, "statLedOn", _statusLedEnabled);
+  SET_BOOL(handle, "pwrLedQuiet", _powerLedOffInOperation);
 
   SET_BOOL(handle, "mqttEnabled", _mqttEnabled);
   SET_STR(handle, "mqttServer", _mqttServer);
@@ -290,20 +288,14 @@ void Settings::setLEDBrightness(int ledBrightness)
   _ledBrightness = ledBrightness;
 }
 
-bool Settings::getPowerLedEnabled()
+bool Settings::getPowerLedOffInOperation()
 {
-  return _powerLedEnabled;
+  return _powerLedOffInOperation;
 }
 
-bool Settings::getStatusLedEnabled()
+void Settings::setPowerLedOffInOperation(bool powerLedOffInOperation)
 {
-  return _statusLedEnabled;
-}
-
-void Settings::setLedEnabled(bool powerLedEnabled, bool statusLedEnabled)
-{
-  _powerLedEnabled = powerLedEnabled;
-  _statusLedEnabled = statusLedEnabled;
+  _powerLedOffInOperation = powerLedOffInOperation;
 }
 
 bool Settings::getMqttEnabled()
