@@ -21,11 +21,14 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/gpio.h"
+#include "pins.h"
 
 static uint8_t _blinkState = 0;
 static LED *_leds[MAX_LED_COUNT] = {0};
 static TaskHandle_t _switchTaskHandle = NULL;
 static int _highDuty;
+static bool _powerLedEnabled = true;
+static bool _statusLedEnabled = true;
 
 void ledSwitcherTask(void *parameter)
 {
@@ -58,6 +61,8 @@ void LED::start(Settings *settings)
     };
 
     _highDuty = settings->getLEDBrightness() * (1 << ledc_timer.duty_resolution) / 100;
+    _powerLedEnabled = settings->getPowerLedEnabled();
+    _statusLedEnabled = settings->getStatusLedEnabled();
 
     ledc_timer_config(&ledc_timer);
 
@@ -109,6 +114,12 @@ void LED::setState(led_state_t state)
 }
 
 void LED::_setPinState(bool enabled) {
+    // power and status LED can be disabled permanently in the settings
+    if ((_channel_conf.gpio_num == LED_PWR_PIN && !_powerLedEnabled) ||
+        (_channel_conf.gpio_num == LED_STATUS_PIN && !_statusLedEnabled))
+    {
+        enabled = false;
+    }
     ledc_set_duty(_channel_conf.speed_mode, _channel_conf.channel, enabled ? _highDuty : 0);
     ledc_update_duty(_channel_conf.speed_mode, _channel_conf.channel);
 }
