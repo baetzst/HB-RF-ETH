@@ -37,7 +37,7 @@ Hierbei gilt, dass bei einer debmatic oder piVCCU3 Installation immer nur ein Fu
 * Erkennung des Funkmoduls und Ausgabe von Typ, Seriennummer, Funkadresse und SGTIN in der WebUI
 * Anzeige von Laufzeit, Neustartgrund und Neustart-Zähler in der WebUI
 * Neustart der Platine über die WebUI
-* Einstellbare LED Helligkeit, Power LED im Normalbetrieb abschaltbar
+* Einstellbare LED Helligkeit, Power LED und Status LED separat abschaltbar
 * Regelmäßige Prüfung auf Firmwareupdates
 * Werksreset per Taster
 * REST-API zum Auslesen des System- und Funkmodulstatus (siehe unten)
@@ -52,8 +52,8 @@ Der Status kann ohne Anmeldung per `GET http://<hb-rf-eth>/api/v1/status` als JS
     "serial": "8CAAB5AA186B",
     "hostname": "HB-RF-ETH-AA186B",
     "boardType": "REV 1.10 PUB",
-    "firmwareVersion": "1.3.1",
-    "latestFirmwareVersion": "1.3.1",
+    "firmwareVersion": "1.3.2",
+    "latestFirmwareVersion": "1.3.2",
     "uptime": 86400,
     "resetReason": "poweron",
     "bootCount": 12,
@@ -100,7 +100,7 @@ Dieser Fork enthält folgende Änderungen am Stand von irqnet (Basis: Version 1.
 * **Laufzeit, Neustartgrund und Neustart-Zähler:** in der WebUI (Systeminformationen), in der REST-API (`device.uptime`, `device.resetReason`, `device.bootCount`), im MQTT-Status und als Home Assistant Entitäten (`reset_reason`, `boot_count`). Der Neustartgrund wird zusätzlich im seriellen Log ausgegeben.
 * **Neustart-Button in der WebUI** und `POST /reboot.json` (siehe unten).
 * **Fix für Abstürze im mDNS-Task:** Die in ESP-IDF 4.3.2 enthaltene mDNS-Komponente greift in `_mdns_remove_scheduled_answer` auf einen NULL-Zeiger zu (Neustartgrund `panic`), wenn andere Geräte im Netzwerk bestimmte mDNS-Pakete senden. Dieser Fork ersetzt `mdns.c` beim Bauen durch eine Kopie mit zusätzlicher NULL-Prüfung (`patches/mdns.c`, Ersetzung durch `use_patched_mdns.py`). Das Problem ist bekannt und in neueren Versionen der mDNS-Komponente von Espressif behoben. Die Datei `patches/mdns.c` basiert auf Code von Espressif Systems (Apache License 2.0), der Lizenzkopf in der Datei bleibt unverändert.
-* **LED Einstellungen:** zusätzliche Helligkeitsstufen (1, 2 und 3 %) und die Option "Power-LED im Betrieb ausschalten". Die Power LED ist dann nur im normalen Betrieb dunkel (auch bei verfügbarem Update). Beim Booten, bei einem Firmware Update und beim Werksreset leuchten die LEDs immer wie gewohnt. Die LED des Funkmoduls ist davon nicht betroffen. Änderungen werden nach einem Neustart aktiv.
+* **LED Einstellungen:** zusätzliche Helligkeitsstufen (1, 2 und 3 %), Power LED und Status LED lassen sich getrennt dauerhaft abschalten. Die LED des Funkmoduls ist davon nicht betroffen. Änderungen werden nach einem Neustart aktiv.
 * **Build:** Der Versionsstring wird ohne Zeilenumbruch gelesen (`append_version_to_progname.py`).
 
 ### Neustart über die WebUI

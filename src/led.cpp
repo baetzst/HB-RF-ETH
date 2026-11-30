@@ -27,7 +27,8 @@ static uint8_t _blinkState = 0;
 static LED *_leds[MAX_LED_COUNT] = {0};
 static TaskHandle_t _switchTaskHandle = NULL;
 static int _highDuty;
-static bool _powerLedOffInOperation = false;
+static bool _powerLedEnabled = true;
+static bool _statusLedEnabled = true;
 
 void ledSwitcherTask(void *parameter)
 {
@@ -60,7 +61,8 @@ void LED::start(Settings *settings)
     };
 
     _highDuty = settings->getLEDBrightness() * (1 << ledc_timer.duty_resolution) / 100;
-    _powerLedOffInOperation = settings->getPowerLedOffInOperation();
+    _powerLedEnabled = settings->getPowerLedEnabled();
+    _statusLedEnabled = settings->getStatusLedEnabled();
 
     ledc_timer_config(&ledc_timer);
 
@@ -81,7 +83,6 @@ void LED::stop()
 
 LED::LED(gpio_num_t pin)
 {
-    _state = LED_STATE_OFF;
     _channel_conf = {
         .gpio_num = pin,
         .speed_mode = LEDC_HIGH_SPEED_MODE,
@@ -113,26 +114,11 @@ void LED::setState(led_state_t state)
 }
 
 void LED::_setPinState(bool enabled) {
-    // Optionally switch off the power LED during normal operation. It is only
-    // dark while it is permanently on and the status LED shows nothing special
-    // (off, or slow blinking = firmware update available). While booting, during
-    // a firmware update or a factory reset the LEDs always behave as usual.
-    if (enabled && _powerLedOffInOperation && _channel_conf.gpio_num == LED_PWR_PIN && _state == LED_STATE_ON)
+    // power and status LED can be disabled permanently in the settings
+    if ((_channel_conf.gpio_num == LED_PWR_PIN && !_powerLedEnabled) ||
+        (_channel_conf.gpio_num == LED_STATUS_PIN && !_statusLedEnabled))
     {
-        LED *statusLED = NULL;
-        for (uint8_t i = 0; i < MAX_LED_COUNT && _leds[i] != 0; i++)
-        {
-            if (_leds[i]->_channel_conf.gpio_num == LED_STATUS_PIN)
-            {
-                statusLED = _leds[i];
-                break;
-            }
-        }
-
-        if (statusLED == NULL || statusLED->_state == LED_STATE_OFF || statusLED->_state == LED_STATE_BLINK_SLOW)
-        {
-            enabled = false;
-        }
+        enabled = false;
     }
     ledc_set_duty(_channel_conf.speed_mode, _channel_conf.channel, enabled ? _highDuty : 0);
     ledc_update_duty(_channel_conf.speed_mode, _channel_conf.channel);

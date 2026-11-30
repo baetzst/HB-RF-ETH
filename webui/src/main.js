@@ -147,7 +147,8 @@ const moduleSettings = {
     gpsBaudrate: 9600,
     ntpServer: "",
     ledBrightness: 100,
-    powerLedOffInOperation: false,
+    powerLedEnabled: true,
+    statusLedEnabled: true,
     mqttEnabled: false,
     mqttServer: "",
     mqttPort: 1883,
@@ -171,7 +172,8 @@ const moduleSettings = {
       state.gpsBaudrate = value.gpsBaudrate;
       state.ntpServer = value.ntpServer;
       state.ledBrightness = value.ledBrightness;
-      state.powerLedOffInOperation = value.powerLedOffInOperation;
+      state.powerLedEnabled = value.powerLedEnabled;
+      state.statusLedEnabled = value.statusLedEnabled;
       state.mqttEnabled = value.mqttEnabled;
       state.mqttServer = value.mqttServer;
       state.mqttPort = value.mqttPort;

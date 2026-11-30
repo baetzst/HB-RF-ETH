@@ -120,8 +120,14 @@
           </b-form-select>
         </b-input-group>
       </b-form-group>
-      <b-form-group :label="$t('powerLedOff')" label-cols-sm="4" :description="$t('powerLedOffHint')">
-        <b-form-radio-group buttons v-model="powerLedOffInOperation" required>
+      <b-form-group :label="$t('powerLed')" label-cols-sm="4">
+        <b-form-radio-group buttons v-model="powerLedEnabled" required>
+          <b-form-radio :value="true">{{ $t('enabled') }}</b-form-radio>
+          <b-form-radio :value="false">{{ $t('disabled') }}</b-form-radio>
+        </b-form-radio-group>
+      </b-form-group>
+      <b-form-group :label="$t('statusLed')" label-cols-sm="4">
+        <b-form-radio-group buttons v-model="statusLedEnabled" required>
           <b-form-radio :value="true">{{ $t('enabled') }}</b-form-radio>
           <b-form-radio :value="false">{{ $t('disabled') }}</b-form-radio>
         </b-form-radio-group>
@@ -312,7 +318,8 @@ export default {
       gpsBaudrate: 9600,
       ntpServer: "",
       ledBrightness: 100,
-      powerLedOffInOperation: false,
+      powerLedEnabled: true,
+      statusLedEnabled: true,
       mqttEnabled: false,
       mqttServer: "",
       mqttPort: 1883,
@@ -339,7 +346,8 @@ export default {
     this.gpsBaudrate = this.$store.state.settings.gpsBaudrate;
     this.ntpServer = this.$store.state.settings.ntpServer;
     this.ledBrightness = this.$store.state.settings.ledBrightness;
-    this.powerLedOffInOperation = this.$store.state.settings.powerLedOffInOperation;
+    this.powerLedEnabled = this.$store.state.settings.powerLedEnabled;
+    this.statusLedEnabled = this.$store.state.settings.statusLedEnabled;
     this.applyMqttSettings(this.$store.state.settings);
 
     this.unwatch = this.$store.watch(
@@ -358,7 +366,8 @@ export default {
         this.gpsBaudrate = value.gpsBaudrate;
         this.ntpServer = value.ntpServer;
         this.ledBrightness = value.ledBrightness;
-        this.powerLedOffInOperation = value.powerLedOffInOperation;
+        this.powerLedEnabled = value.powerLedEnabled;
+        this.statusLedEnabled = value.statusLedEnabled;
         this.applyMqttSettings(value);
       },
       { deep: true }
@@ -487,7 +496,8 @@ export default {
           gpsBaudrate: self.gpsBaudrate,
           ntpServer: self.ntpServer,
           ledBrightness: self.ledBrightness,
-          powerLedOffInOperation: self.powerLedOffInOperation,
+          powerLedEnabled: self.powerLedEnabled,
+          statusLedEnabled: self.statusLedEnabled,
           mqttEnabled: self.mqttEnabled,
           mqttServer: self.mqttServer,
           mqttPort: self.mqttPort,
@@ -532,8 +542,8 @@ export default {
         dcfOffset: "DCF Versatz",
         gpsBaudrate: "GPS Baudrate",
         ledBrightness: "LED Helligkeit",
-        powerLedOff: "Power-LED im Betrieb ausschalten",
-        powerLedOffHint: "Beim Booten, Firmware-Update und Werksreset leuchten die LEDs immer.",
+        powerLed: "Power-LED",
+        statusLed: "Status-LED",
         mqtt: "MQTT",
         mqttServer: "MQTT Broker",
         mqttPort: "MQTT Port",
@@ -571,8 +581,8 @@ export default {
         dcfOffset: "DCF Offset",
         gpsBaudrate: "GPS Baudrate",
         ledBrightness: "LED brightness",
-        powerLedOff: "Switch off power LED during operation",
-        powerLedOffHint: "While booting, during a firmware update and a factory reset the LEDs always light up.",
+        powerLed: "Power LED",
+        statusLed: "Status LED",
         mqtt: "MQTT",
         mqttServer: "MQTT broker",
         mqttPort: "MQTT port",
