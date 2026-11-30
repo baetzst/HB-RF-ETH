@@ -79,7 +79,7 @@ Der Status kann ohne Anmeldung per `GET http://<hb-rf-eth>/api/v1/status` als JS
 
 * `uptime` in Sekunden, `cpuUsage` und `memoryUsage` in Prozent
 * `resetReason` ist der Grund des letzten Neustarts: `poweron`, `brownout` (Spannungseinbruch), `panic` (Absturz der Firmware), `int_wdt`, `task_wdt`, `wdt` (Watchdog), `software` (Neustart durch die Firmware), `webui` (Neustart über die WebUI), `external` (Reset-Pin)
-* `bootCount` zählt die Neustarts seit dem letzten Werksreset
+* `bootCount` zählt die Neustarts seit der ersten Installation dieser Firmware
 * `ccu.connected` ist `true`, solange eine CCU (debmatic / piVCCU3) per raw-uart verbunden ist, `ccu.address` ist dann ihre IP Adresse
 
 ### MQTT
