@@ -17,7 +17,7 @@
  *  
  */
 
-#include "GPS.h"
+#include "gps.h"
 #include "pins.h"
 #include "esp_log.h"
 #include "string.h"
@@ -46,7 +46,7 @@ GPS::GPS(Settings *settings, SystemClock *clk) : _settings(settings), _clk(clk)
 
 void GPS::start()
 {
-    uart_driver_install(UART_NUM_2, UART_FIFO_LEN * 2, 0, 20, &_uart_queue, 0);
+    uart_driver_install(UART_NUM_2, UART_HW_FIFO_LEN(UART_NUM_2) * 2, 0, 20, &_uart_queue, 0);
     xTaskCreate(gpsSerialQueueHandlerTask, "GPS_UART_QueueHandler", 4096, this, 15, &_tHandle);
 }
 

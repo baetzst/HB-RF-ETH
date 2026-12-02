@@ -1,0 +1,5 @@
+## IDF Component Manager manifest
+## mDNS is no longer part of ESP-IDF 5.x and comes as a managed component.
+## Version >= 1.10.0 contains the fix for the NULL pointer dereference in the mDNS task.
+dependencies:
+  espressif/mdns: ">=1.10.0"
