@@ -59,7 +59,7 @@ void GPS::stop()
 void GPS::_gpsSerialQueueHandler()
 {
     uart_event_t event;
-    uint8_t *buffer = (uint8_t *)malloc(UART_FIFO_LEN);
+    uint8_t *buffer = (uint8_t *)malloc(UART_HW_FIFO_LEN(UART_NUM_2));
 
     uart_flush_input(UART_NUM_2);
 
