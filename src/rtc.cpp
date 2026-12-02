@@ -18,7 +18,7 @@
  */
 
 #include <stdint.h>
-#include "rtc.h"
+#include "hbrtc.h"
 #include "esp_log.h"
 
 static const char *TAG = "RTC";
