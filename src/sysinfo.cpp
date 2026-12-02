@@ -22,6 +22,7 @@
 #include "freertos/task.h"
 #include "esp_ota_ops.h"
 #include "esp_log.h"
+#include "esp_mac.h"
 #include "esp_adc/adc_oneshot.h"
 #include "esp_adc/adc_cali.h"
 #include "esp_adc/adc_cali_scheme.h"
