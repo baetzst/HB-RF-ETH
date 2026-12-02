@@ -69,7 +69,7 @@ void NtpServer::handlePacket(pbuf *pb, ip4_addr_t addr, uint16_t port)
 
     if (pb->len != sizeof(ntp_packet_t))
     {
-        ESP_LOGE(TAG, "Ignoring packet with bad length %d (should be %d)", pb->len, sizeof(ntp_packet_t));
+        ESP_LOGE(TAG, "Ignoring packet with bad length %d (should be %d)", (int)pb->len, (int)sizeof(ntp_packet_t));
         return;
     }
 

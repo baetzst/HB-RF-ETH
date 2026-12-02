@@ -135,7 +135,7 @@ board_type_t detectBoard()
         return BOARD_TYPE_REV_1_10_SK;
 
     default:
-        ESP_LOGW(TAG, "Could not determine board, voltage: %u", voltage);
+        ESP_LOGW(TAG, "Could not determine board, voltage: %u", (unsigned int)voltage);
         return BOARD_TYPE_UNKNOWN;
     }
 }
