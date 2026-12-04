@@ -2,7 +2,7 @@
 
 > **Hinweis zur Herkunft:** Dieses Repository ist ein inoffizieller Fork. Die Firmware wurde ursprünglich von **Alexander Reinert** entwickelt ([alexreinert/HB-RF-ETH](https://github.com/alexreinert/HB-RF-ETH)). Dieser Fork basiert auf dem Fork von **irqnet** ([irqnet/HB-RF-ETH](https://github.com/irqnet/HB-RF-ETH)), der die REST-API und die MQTT-Anbindung ergänzt hat. Die Urheberschaft am ursprünglichen Projekt liegt vollständig bei Alexander Reinert, die Erweiterungen von irqnet stammen von irqnet. Dieser Fork steht in keiner Verbindung zu den genannten Autoren und wird von ihnen weder unterstützt noch empfohlen.
 > 
-> **Zweck dieses Forks:** Diagnose und Stabilität. Er ergänzt die Firmware von irqnet um Laufzeit, Neustartgrund und Neustart-Zähler, einen Neustart-Button in der WebUI, einen Fix für einen Absturz im mDNS-Task sowie zusätzliche LED-Einstellungen (siehe [Änderungen gegenüber dem Fork von irqnet](#änderungen-gegenüber-dem-fork-von-irqnet)).
+> **Zweck dieses Forks:** Diagnose und Stabilität. Er ergänzt die Firmware von irqnet um Laufzeit und Neustartgrund, einen Neustart-Button in der WebUI, einen Fix für einen Absturz im mDNS-Task sowie zusätzliche LED-Einstellungen (siehe [Änderungen gegenüber dem Fork von irqnet](#änderungen-gegenüber-dem-fork-von-irqnet)).
 > 
 
 ### Unterstützung des ursprünglichen Autors [<img src="https://ko-fi.com/img/githubbutton_sm.svg" height="20" alt="Support me on Ko-fi">](https://ko-fi.com/alexreinert) [<img src="https://img.shields.io/badge/donate-PayPal-green.svg" height="20" alt="Donate via Paypal">](https://www.paypal.com/donate/?cmd=_s-xclick&hosted_button_id=4PW43VJ2DZ7R2)
@@ -35,9 +35,9 @@ Hierbei gilt, dass bei einer debmatic oder piVCCU3 Installation immer nur ein Fu
   * Intialpasswort: admin
 * Firmware Update per Webinterface
 * Erkennung des Funkmoduls und Ausgabe von Typ, Seriennummer, Funkadresse und SGTIN in der WebUI
-* Anzeige von Laufzeit, Neustartgrund und Neustart-Zähler in der WebUI
+* Anzeige von Laufzeit (Tage, Stunden, Minuten, Sekunden) und Neustartgrund in der WebUI
 * Neustart der Platine über die WebUI
-* Einstellbare LED Helligkeit, Power LED und Status LED separat abschaltbar
+* Einstellbare LED Helligkeit, Power LED abschaltbar
 * Regelmäßige Prüfung auf Firmwareupdates
 * Werksreset per Taster
 * REST-API zum Auslesen des System- und Funkmodulstatus (siehe unten)
@@ -97,10 +97,10 @@ Ist die Home Assistant Discovery aktiv, werden unter `homeassistant/...` Konfigu
 ### Änderungen gegenüber dem Fork von irqnet
 Dieser Fork enthält folgende Änderungen am Stand von irqnet (Basis: Version 1.3.1):
 
-* **Laufzeit, Neustartgrund und Neustart-Zähler:** in der WebUI (Systeminformationen), in der REST-API (`device.uptime`, `device.resetReason`, `device.bootCount`), im MQTT-Status und als Home Assistant Entitäten (`reset_reason`, `boot_count`). Der Neustartgrund wird zusätzlich im seriellen Log ausgegeben.
+* **Laufzeit, Neustartgrund und Neustart-Zähler:** Laufzeit (in Tagen, Stunden, Minuten und Sekunden) und Neustartgrund werden in der WebUI (Systeminformationen) angezeigt. Zusätzlich gibt es sie in der REST-API (`device.uptime`, `device.resetReason`, `device.bootCount`), im MQTT-Status und als Home Assistant Entitäten (`reset_reason`, `boot_count`); der Neustart-Zähler wird nicht in der WebUI angezeigt. Der Neustartgrund wird zusätzlich im seriellen Log ausgegeben.
 * **Neustart-Button in der WebUI** und `POST /reboot.json` (siehe unten).
-* **Fix für Abstürze im mDNS-Task:** Die in ESP-IDF 4.3.2 enthaltene mDNS-Komponente greift in `_mdns_remove_scheduled_answer` auf einen NULL-Zeiger zu (Neustartgrund `panic`), wenn andere Geräte im Netzwerk bestimmte mDNS-Pakete senden. Dieser Fork ersetzt `mdns.c` beim Bauen durch eine Kopie mit zusätzlicher NULL-Prüfung (`patches/mdns.c`, Ersetzung durch `use_patched_mdns.py`). Das Problem ist bekannt und in neueren Versionen der mDNS-Komponente von Espressif behoben. Die Datei `patches/mdns.c` basiert auf Code von Espressif Systems (Apache License 2.0), der Lizenzkopf in der Datei bleibt unverändert.
-* **LED Einstellungen:** zusätzliche Helligkeitsstufen (1, 2 und 3 %), Power LED und Status LED lassen sich getrennt dauerhaft abschalten. Die LED des Funkmoduls ist davon nicht betroffen. Änderungen werden nach einem Neustart aktiv.
+* **Fix für Abstürze im mDNS-Task:** Die in ESP-IDF 4.3.2 enthaltene mDNS-Komponente greift in `_mdns_remove_scheduled_answer` auf einen NULL-Zeiger zu (Neustartgrund `panic`), wenn andere Geräte im Netzwerk bestimmte mDNS-Pakete senden. Dieser Fork ergänzt beim Bauen eine NULL-Prüfung in der `mdns.c` des PlatformIO-Pakets `framework-espidf` (Skript `patch_mdns.py`, eingebunden über `extra_scripts` in `platformio.ini`). Das Skript ändert eine einzelne Zeile, ist wiederholbar ausführbar und enthält keinen kopierten Espressif-Code. Das Problem ist bekannt und in neueren Versionen der mDNS-Komponente von Espressif behoben. Die Änderung wirkt auf das PlatformIO-Paket und damit auf alle Projekte auf dem Build-Rechner, die dasselbe ESP-IDF verwenden.
+* **LED Einstellungen:** zusätzliche Helligkeitsstufen (1, 2 und 3 %), die Power LED lässt sich dauerhaft abschalten. Status LED und die LED des Funkmoduls sind davon nicht betroffen. Änderungen werden nach einem Neustart aktiv.
 * **Build:** Der Versionsstring wird ohne Zeilenumbruch gelesen (`append_version_to_progname.py`).
 
 ### Neustart über die WebUI
@@ -158,4 +158,4 @@ Die Firmware steht unter der [Creative Commons Attribution-NonCommercial-ShareAl
 * **Nicht kommerziell:** Die Firmware darf nicht für kommerzielle Zwecke genutzt oder weitergegeben werden.
 * **Weitergabe unter gleichen Bedingungen:** Abgeleitete Werke, auch Änderungen an diesem Fork, müssen unter derselben Lizenz stehen.
 * Die Lizenzköpfe in den Quelldateien bleiben unverändert. Dieser Fork ist nicht vom ursprünglichen Autor oder von irqnet autorisiert oder unterstützt.
-* Enthaltener Code von Drittanbietern behält seine eigene Lizenz, zum Beispiel ESP-IDF und die mDNS-Komponente von Espressif Systems (Apache License 2.0).
+* Enthaltener Code von Drittanbietern behält seine eigene Lizenz, zum Beispiel ESP-IDF von Espressif Systems (Apache License 2.0).

@@ -126,12 +126,6 @@
           <b-form-radio :value="false">{{ $t('disabled') }}</b-form-radio>
         </b-form-radio-group>
       </b-form-group>
-      <b-form-group :label="$t('statusLed')" label-cols-sm="4">
-        <b-form-radio-group buttons v-model="statusLedEnabled" required>
-          <b-form-radio :value="true">{{ $t('enabled') }}</b-form-radio>
-          <b-form-radio :value="false">{{ $t('disabled') }}</b-form-radio>
-        </b-form-radio-group>
-      </b-form-group>
       <hr />
       <b-form-group :label="$t('mqtt')" label-cols-sm="4">
         <b-form-radio-group buttons v-model="mqttEnabled" required>
@@ -319,7 +313,6 @@ export default {
       ntpServer: "",
       ledBrightness: 100,
       powerLedEnabled: true,
-      statusLedEnabled: true,
       mqttEnabled: false,
       mqttServer: "",
       mqttPort: 1883,
@@ -347,7 +340,6 @@ export default {
     this.ntpServer = this.$store.state.settings.ntpServer;
     this.ledBrightness = this.$store.state.settings.ledBrightness;
     this.powerLedEnabled = this.$store.state.settings.powerLedEnabled;
-    this.statusLedEnabled = this.$store.state.settings.statusLedEnabled;
     this.applyMqttSettings(this.$store.state.settings);
 
     this.unwatch = this.$store.watch(
@@ -367,7 +359,6 @@ export default {
         this.ntpServer = value.ntpServer;
         this.ledBrightness = value.ledBrightness;
         this.powerLedEnabled = value.powerLedEnabled;
-        this.statusLedEnabled = value.statusLedEnabled;
         this.applyMqttSettings(value);
       },
       { deep: true }
@@ -497,7 +488,6 @@ export default {
           ntpServer: self.ntpServer,
           ledBrightness: self.ledBrightness,
           powerLedEnabled: self.powerLedEnabled,
-          statusLedEnabled: self.statusLedEnabled,
           mqttEnabled: self.mqttEnabled,
           mqttServer: self.mqttServer,
           mqttPort: self.mqttPort,
@@ -543,7 +533,6 @@ export default {
         gpsBaudrate: "GPS Baudrate",
         ledBrightness: "LED Helligkeit",
         powerLed: "Power-LED",
-        statusLed: "Status-LED",
         mqtt: "MQTT",
         mqttServer: "MQTT Broker",
         mqttPort: "MQTT Port",
@@ -582,7 +571,6 @@ export default {
         gpsBaudrate: "GPS Baudrate",
         ledBrightness: "LED brightness",
         powerLed: "Power LED",
-        statusLed: "Status LED",
         mqtt: "MQTT",
         mqttServer: "MQTT broker",
         mqttPort: "MQTT port",

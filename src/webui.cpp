@@ -281,7 +281,6 @@ void add_settings(cJSON *root)
 
     cJSON_AddNumberToObject(settings, "ledBrightness", _settings->getLEDBrightness());
     cJSON_AddBoolToObject(settings, "powerLedEnabled", _settings->getPowerLedEnabled());
-    cJSON_AddBoolToObject(settings, "statusLedEnabled", _settings->getStatusLedEnabled());
 
     cJSON_AddBoolToObject(settings, "mqttEnabled", _settings->getMqttEnabled());
     cJSON_AddStringToObject(settings, "mqttServer", _settings->getMqttServer());
@@ -406,9 +405,8 @@ esp_err_t post_settings_json_handler_func(httpd_req_t *req)
         _settings->setGpsBaudrate(gpsBaudrate);
         _settings->setNtpServer(ntpServer);
         _settings->setLEDBrightness(ledBrightness);
-        _settings->setLedEnabled(
-            cJSON_GetBoolValue(cJSON_GetObjectItem(root, "powerLedEnabled"), _settings->getPowerLedEnabled()),
-            cJSON_GetBoolValue(cJSON_GetObjectItem(root, "statusLedEnabled"), _settings->getStatusLedEnabled()));
+        _settings->setPowerLedEnabled(
+            cJSON_GetBoolValue(cJSON_GetObjectItem(root, "powerLedEnabled"), _settings->getPowerLedEnabled()));
 
         // MQTT settings are optional, missing values keep the current configuration
         cJSON *mqttPassword = cJSON_GetObjectItem(root, "mqttPassword");

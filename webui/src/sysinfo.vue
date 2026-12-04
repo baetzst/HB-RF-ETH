@@ -16,9 +16,6 @@
       <b-form-group :label="$t('resetReason')" label-cols-sm="4">
         <b-form-input type="text" :value="resetReasonText" disabled></b-form-input>
       </b-form-group>
-      <b-form-group :label="$t('bootCount')" label-cols-sm="4">
-        <b-form-input type="text" :value="this.$store.state.sysInfo.bootCount" disabled></b-form-input>
-      </b-form-group>
       <b-form-group :label="$t('cpuUsage')" label-cols-sm="4">
         <b-progress max="100" height="2.25rem" class="form-control p-0">
           <b-progress-bar
@@ -93,8 +90,7 @@ export default {
       var hours = Math.floor((total % 86400) / 3600);
       var minutes = Math.floor((total % 3600) / 60);
       var seconds = total % 60;
-      var text = hours + "h " + minutes + "m " + seconds + "s";
-      return days > 0 ? days + "d " + text : text;
+      return this.$t("uptimeFormat", { days: days, hours: hours, minutes: minutes, seconds: seconds });
     },
     resetReasonText() {
       var reason = this.$store.state.sysInfo.resetReason;
@@ -120,8 +116,8 @@ export default {
         title: "Systeminformationen",
         serial: "Seriennummer",
         uptime: "Laufzeit",
+        uptimeFormat: "{days} Tage {hours} Std. {minutes} Min. {seconds} Sek.",
         resetReason: "Grund des letzten Neustarts",
-        bootCount: "Anzahl Neustarts",
         resetReasons: {
           poweron: "Stromversorgung eingeschaltet",
           brownout: "Spannungseinbruch (Brownout)",
@@ -149,8 +145,8 @@ export default {
         title: "System information",
         serial: "Serial number",
         uptime: "Uptime",
+        uptimeFormat: "{days} d {hours} h {minutes} min {seconds} s",
         resetReason: "Last reset reason",
-        bootCount: "Boot count",
         resetReasons: {
           poweron: "Power on",
           brownout: "Brownout",

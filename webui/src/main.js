@@ -71,7 +71,6 @@ const moduleSysInfo = {
     rawUartRemoteAddress: "",
     uptime: 0,
     resetReason: "",
-    bootCount: 0,
     memoryUsage: 0.0,
     cpuUsage: 0.0,
     radioModuleType: "",
@@ -88,7 +87,6 @@ const moduleSysInfo = {
       state.rawUartRemoteAddress = newState.rawUartRemoteAddress;
       state.uptime = newState.uptime;
       state.resetReason = newState.resetReason;
-      state.bootCount = newState.bootCount;
       state.memoryUsage = newState.memoryUsage;
       state.cpuUsage = newState.cpuUsage;
       state.radioModuleType = newState.radioModuleType;
@@ -148,7 +146,6 @@ const moduleSettings = {
     ntpServer: "",
     ledBrightness: 100,
     powerLedEnabled: true,
-    statusLedEnabled: true,
     mqttEnabled: false,
     mqttServer: "",
     mqttPort: 1883,
@@ -173,7 +170,6 @@ const moduleSettings = {
       state.ntpServer = value.ntpServer;
       state.ledBrightness = value.ledBrightness;
       state.powerLedEnabled = value.powerLedEnabled;
-      state.statusLedEnabled = value.statusLedEnabled;
       state.mqttEnabled = value.mqttEnabled;
       state.mqttServer = value.mqttServer;
       state.mqttPort = value.mqttPort;

@@ -52,7 +52,6 @@ private:
 
   int _ledBrightness;
   bool _powerLedEnabled;
-  bool _statusLedEnabled;
 
   bool _mqttEnabled;
   char _mqttServer[65] = {0};
@@ -97,8 +96,7 @@ public:
   int getLEDBrightness();
   void setLEDBrightness(int brightness);
   bool getPowerLedEnabled();
-  bool getStatusLedEnabled();
-  void setLedEnabled(bool powerLedEnabled, bool statusLedEnabled);
+  void setPowerLedEnabled(bool powerLedEnabled);
 
   bool getMqttEnabled();
   char *getMqttServer();
