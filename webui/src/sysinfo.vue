@@ -90,7 +90,8 @@ export default {
       var hours = Math.floor((total % 86400) / 3600);
       var minutes = Math.floor((total % 3600) / 60);
       var seconds = total % 60;
-      return this.$t("uptimeFormat", { days: days, hours: hours, minutes: minutes, seconds: seconds });
+      var text = hours + "h " + minutes + "m " + seconds + "s";
+      return days > 0 ? days + "d " + text : text;
     },
     resetReasonText() {
       var reason = this.$store.state.sysInfo.resetReason;
@@ -116,7 +117,6 @@ export default {
         title: "Systeminformationen",
         serial: "Seriennummer",
         uptime: "Laufzeit",
-        uptimeFormat: "{days} Tage {hours} Std. {minutes} Min. {seconds} Sek.",
         resetReason: "Grund des letzten Neustarts",
         resetReasons: {
           poweron: "Stromversorgung eingeschaltet",
@@ -145,7 +145,6 @@ export default {
         title: "System information",
         serial: "Serial number",
         uptime: "Uptime",
-        uptimeFormat: "{days} d {hours} h {minutes} min {seconds} s",
         resetReason: "Last reset reason",
         resetReasons: {
           poweron: "Power on",

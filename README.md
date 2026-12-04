@@ -35,7 +35,7 @@ Hierbei gilt, dass bei einer debmatic oder piVCCU3 Installation immer nur ein Fu
   * Intialpasswort: admin
 * Firmware Update per Webinterface
 * Erkennung des Funkmoduls und Ausgabe von Typ, Seriennummer, Funkadresse und SGTIN in der WebUI
-* Anzeige von Laufzeit (Tage, Stunden, Minuten, Sekunden) und Neustartgrund in der WebUI
+* Anzeige von Laufzeit und Neustartgrund in der WebUI
 * Neustart der Platine über die WebUI
 * Einstellbare LED Helligkeit, Power LED abschaltbar
 * Regelmäßige Prüfung auf Firmwareupdates
@@ -97,7 +97,7 @@ Ist die Home Assistant Discovery aktiv, werden unter `homeassistant/...` Konfigu
 ### Änderungen gegenüber dem Fork von irqnet
 Dieser Fork enthält folgende Änderungen am Stand von irqnet (Basis: Version 1.3.1):
 
-* **Laufzeit, Neustartgrund und Neustart-Zähler:** Laufzeit (in Tagen, Stunden, Minuten und Sekunden) und Neustartgrund werden in der WebUI (Systeminformationen) angezeigt. Zusätzlich gibt es sie in der REST-API (`device.uptime`, `device.resetReason`, `device.bootCount`), im MQTT-Status und als Home Assistant Entitäten (`reset_reason`, `boot_count`); der Neustart-Zähler wird nicht in der WebUI angezeigt. Der Neustartgrund wird zusätzlich im seriellen Log ausgegeben.
+* **Laufzeit, Neustartgrund und Neustart-Zähler:** Laufzeit und Neustartgrund werden in der WebUI (Systeminformationen) angezeigt. Zusätzlich gibt es sie in der REST-API (`device.uptime`, `device.resetReason`, `device.bootCount`), im MQTT-Status und als Home Assistant Entitäten (`reset_reason`, `boot_count`); der Neustart-Zähler wird nicht in der WebUI angezeigt. Der Neustartgrund wird zusätzlich im seriellen Log ausgegeben.
 * **Neustart-Button in der WebUI** und `POST /reboot.json` (siehe unten).
 * **Fix für Abstürze im mDNS-Task:** Die in ESP-IDF 4.3.2 enthaltene mDNS-Komponente greift in `_mdns_remove_scheduled_answer` auf einen NULL-Zeiger zu (Neustartgrund `panic`), wenn andere Geräte im Netzwerk bestimmte mDNS-Pakete senden. Dieser Fork ergänzt beim Bauen eine NULL-Prüfung in der `mdns.c` des PlatformIO-Pakets `framework-espidf` (Skript `patch_mdns.py`, eingebunden über `extra_scripts` in `platformio.ini`). Das Skript ändert eine einzelne Zeile, ist wiederholbar ausführbar und enthält keinen kopierten Espressif-Code. Das Problem ist bekannt und in neueren Versionen der mDNS-Komponente von Espressif behoben. Die Änderung wirkt auf das PlatformIO-Paket und damit auf alle Projekte auf dem Build-Rechner, die dasselbe ESP-IDF verwenden.
 * **LED Einstellungen:** zusätzliche Helligkeitsstufen (1, 2 und 3 %), die Power LED lässt sich dauerhaft abschalten. Status LED und die LED des Funkmoduls sind davon nicht betroffen. Änderungen werden nach einem Neustart aktiv.
